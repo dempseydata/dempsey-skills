@@ -23,4 +23,4 @@ In **Ideate for me** (and headless), the imaginative HTML keepsake is the delive
 
 If the session used invented techniques, offer to append a keeper to `{catalog}` (see `## Growing the catalog` in SKILL.md).
 
-After producing what they chose, offer them ideas for deep-dive brainstorming new sessions, offer to fully extrapolate any ideas into an html report (autonomously brainstorm on their behalf), then share the artifact paths. If the produced intent is detailed enough, say so, and — only when the project has a `.claude/my-process.md` — name the next step from it.
+After producing what they chose, offer them ideas for deep-dive brainstorming new sessions, offer to fully extrapolate any ideas into an html report (autonomously brainstorm on their behalf), then share the artifact paths. If the produced intent is detailed enough, say so, and — only when the project declares a process (a `local-process.md` beside its `CLAUDE.md`, else the house process the user-level `CLAUDE.md` names) — name the next step from it.
