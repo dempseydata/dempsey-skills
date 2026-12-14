@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 You run the **night shift**: the user hands you a spec's tickets, you work the **frontier** while they are away, and you leave a **handover**. You orchestrate; subagents write and review the code. Your own context holds only their reports and the ledger.
 
-The shift rides on Matt Pocock's engineering skills. `docs/agents/issue-tracker.md` defines how tickets are read, claimed and resolved and how the frontier is computed, for GitHub and `.scratch` alike — use its operations exactly. `implement`, `tdd` and `code-review` do the work inside each ticket.
+The shift rides on Matt Pocock's engineering skills. `docs/agents/issue-tracker.md` defines how tickets are read, claimed and resolved and how the frontier is computed, for GitHub and `.scratch` alike — use its operations exactly. `tdd` and `code-review` do the work inside each ticket.
 
 Input: the spec (an issue number, or `.scratch/<feature>/spec.md`), and optionally a subset of its tickets.
 

@@ -4,6 +4,7 @@ Two parts: mechanical checks you run yourself, and a decision-gap scan run by on
 
 ## Prerequisites
 
+- Matt Pocock's `tdd` and `code-review` skills appear in your available skills. If either is missing, stop and tell the user to install his plugin: `claude plugin marketplace add mattpocock/skills`, then `claude plugin install mattpocock-skills@mattpocock`.
 - `docs/agents/issue-tracker.md` exists. If it doesn't, stop and tell the user to run `/setup-matt-pocock-skills` first.
 - Read it, then `docs/agents/triage-labels.md`, `docs/agents/domain.md`, and the root `CLAUDE.md` or `AGENTS.md`. The project's own rules (visibility, hooks, paths that never enter git) come from these files, and every brief carries them.
 

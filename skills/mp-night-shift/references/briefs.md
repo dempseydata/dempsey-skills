@@ -48,7 +48,7 @@ project's domain docs; the code already on the branch.
 Established conventions (keep them): {conventions}
 Owed to this ticket by earlier reviews: {owed}
 
-Build it with the `implement` skill, using `tdd` as the red-green engine. Test only through
+Build it with the `tdd` skill, red-green. Typecheck and run single test files as you go. Test only through
 {seams}; never test internals. Smallest working change: no speculative abstractions, and
 stdlib or already-installed dependencies first. Scope: this ticket's acceptance criteria only.
 Every existing test stays green: {test_cmd}.

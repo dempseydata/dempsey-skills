@@ -118,8 +118,9 @@ Single file, MIT, no upstream, no dependencies, no coupling. Verbatim. Nothing t
 ## mp-night-shift
 
 Original, no upstream. Coupled to `mattpocock-skills` by convention, not by copy: it reads the
-project's `docs/agents/*.md` (written by `/setup-matt-pocock-skills`) and calls `implement`,
-`tdd` and `code-review` by name. If Matt renames those skills or changes the tracker
+project's `docs/agents/*.md` (written by `/setup-matt-pocock-skills`) and calls `tdd` and
+`code-review` by name (not `implement`: it is user-invocable only, so subagents can't call it).
+If Matt renames those skills or changes the tracker
 operations' vocabulary (frontier, claim, resolve, blocking), update `SKILL.md` and
 `references/briefs.md`. Nothing to refresh otherwise.
 

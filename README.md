@@ -64,7 +64,7 @@ If the session dies, run the same command again and it resumes. The full procedu
 
 **Needs** [Matt Pocock's skills](https://github.com/mattpocock/skills), with
 `/setup-matt-pocock-skills` run in the project. The shift uses his ticket tracker conventions
-(GitHub Issues or local files) and his `implement`, `tdd` and `code-review` skills.
+(GitHub Issues or local files) and his `tdd` and `code-review` skills.
 
 ```bash
 claude plugin marketplace add mattpocock/skills
