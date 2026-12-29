@@ -46,28 +46,22 @@ These fight your defaults, in every mode; hold them deliberately. The stance you
 
 ## Run a Session
 
-Open with one compound question — what are we brainstorming, and what's the goal or why behind it (along with asking if there are any inputs or special requests). The why shapes technique choice and synthesis (*kids' iPhone apps to build with your own kids* vs. *to win market share* point different ways). If the kickoff already made both clear, skip the question and confirm; read anything they point you to. Derive a kebab-case `{topic_slug}` and bind `{doc_workspace}` per `## Where sessions land`.
+Set up in chat, one question per message, in this order. Skip any step the user has already answered.
 
-Now set the **stance** and the **technique batch** in one step — the composer page does both, so make it the default.
+1. **Topic, goal, inputs.** Ask one compound question: what are we brainstorming, what's the goal or why behind it, and are there any inputs or special requests? The why shapes technique choice and synthesis (*kids' iPhone apps to build with your own kids* vs. *to win market share* point different ways). If they answered only part, ask only for the missing topic or goal. Inputs are optional: never spend a message on them alone. Read anything they point you to. Once topic and goal are clear, restate them in one line at the top of your next message so the user can correct you; don't stop for a separate confirmation. Derive a kebab-case `{topic_slug}` and bind `{doc_workspace}` per `## Where sessions land`.
+2. **Stance.** Offer the three, one line each: **Facilitator** (I only prompt; every idea is yours), **Creative Partner** (we trade ideas), **Ideate for me** (I run it and show you the result). Once it is known, create the memlog (the `init` above, with `--field mode=`) and load its frame for the rest of the run: Facilitator → `references/mode-facilitator.md`, Creative Partner → `references/mode-partner.md`, Ideate for me → `references/mode-autonomous.md`. In your next message, tell the user the memlog path: state is on disk now, so the session survives interruption.
+3. **Techniques** (Facilitator and Creative Partner only). Recommend a batch of 3–4 for them to accept or change, per `## Choosing Techniques`. In Ideate for me, skip this step and start; you pick your own.
 
-**The composer page (primary).** Generate it from the user's own catalog, every time: `uv run {skill-dir}/scripts/brain.py --file {catalog} html --out {doc_workspace}/brain-selector.html`. Try to open it (`open` / `xdg-open` / `start`), then say, in one message: *"It should open in your browser — compose your session, click **Copy prompt**, and paste the result back. If it didn't open, open `<path>` yourself, or say 'let's do it in chat'."* You can't see their browser, so never claim it opened.
+**The composer page: only if the user asks for it.** Never generate, open or mention it otherwise. When asked, and once the topic is known, run `uv run {skill-dir}/scripts/brain.py --file {catalog} html --out {doc_workspace}/brain-selector.html`, try to open it (`open` / `xdg-open` / `start`), and give the path in case it didn't open; you can't see their browser, so never claim it did. They click **Copy prompt** and paste the result back. The paste answers steps 2 and 3: the **`Facilitation mode:`** line is the stance, and the listed techniques (some tagged `(random pick)`) are the batch. Run them as given, with no `list`/`show` needed. Two kinds of line delegate back to you:
 
-Read the pasted block: the **`Facilitation mode:`** line → the stance; the **listed techniques** (full category/name/description, some tagged `(random pick)`) → run them as given, no `list`/`show` needed; **`invent N`** / **`you choose N`** → see `## Choosing Techniques`.
-
-**Or in chat.** If they can't open the page or would rather not, pick the stance here and choose techniques per `## Choosing Techniques`.
-
-Either way, once the stance is known, create the memlog (the `init` above, with `--field mode=`) and load its frame for the rest of the run — Facilitator → `references/mode-facilitator.md`, Creative Partner → `references/mode-partner.md`, Ideate for me → `references/mode-autonomous.md`. Tell the user the memlog path: state is on disk now, so the session survives interruption.
+- **`invent N`**: invent N brand-new techniques, in the spirit of a category if the line names one. Announce the order, log each one's name + description, and offer at wrap-up to append a keeper to `{catalog}`.
+- **`you choose N`**: pick N that fit the goal, as in `## Choosing Techniques`.
 
 ## Choosing Techniques
 
-For **Facilitator** and **Creative Partner**. (In **Ideate for me** you pick and run techniques yourself — see `references/mode-autonomous.md`.)
+For **Facilitator** and **Creative Partner**. (In **Ideate for me** you pick and run techniques yourself; see `references/mode-autonomous.md`.)
 
-Most sessions arrive with a batch already composed on the page — run it as given (each technique's full text is in the paste; no `list`/`show` needed). Two parts of a paste delegate back to you:
-
-- **`invent N`** (Inventive Flow) — invent N brand-new techniques on the fly. A line may scope an invention (`invent 1 new technique in the spirit of <category>`, from the page's per-category invent card) — when it does, honor that category's spirit. Announce the order, log each one's name + description, and offer at wrap-up to append a keeper to `{catalog}`.
-- **`you choose N`** (Facilitator Chosen) — pick N techniques fitting the goal, `{favourites}` first; confirm exact names with a scoped `uv run {skill-dir}/scripts/brain.py --file {catalog} list --category <cat>`. Never pull the library whole into context.
-
-If they didn't use the page, load `references/in-chat-techniques.md` and pick the batch in chat (**3–4 is the sweet spot**).
+Load `references/in-chat-techniques.md` and recommend a batch (**3–4 is the sweet spot**) that fits the goal, `{favourites}` first. Confirm exact names with a scoped `uv run {skill-dir}/scripts/brain.py --file {catalog} list --category <cat>`. Never pull the library whole into context.
 
 Run each technique until it stops producing — log each idea, and the switch itself as a `technique` entry when you move on — then announce the new lens and let the change of technique do the domain-shifting. When the batch is spent, offer three paths: run another batch, **converge** to narrow and decide (`## Converging`), or wrap up (`## Wrap-Up`).
 
